@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dyslexia-font">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se Ligue! Conexão Carreira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1F44',
+            green: { DEFAULT: '#008B5E', dark: '#007A53', light: '#E8F5F0' },
+            yellow: '#FFD500',
+            gray: { bg: '#F2F2F2' }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/opendyslexic');
+
+    :root {
+      --color-navy:      #0A1F44;
+      --color-green:     #008B5E;
+      --color-green-dark:#007A53;
+      --color-yellow:    #FFD500;
+      --color-white:     #FFFFFF;
+      --color-gray-bg:   #F2F2F2;
+      --color-text-dark: #1A1A1A;
+      --color-green-bg:  #E8F5F0;
+      --color-blue-bg:   #E8F0FA;
+      --color-purple-bg: #EDE8FA;
+      --color-security:  #0D3321;
+      --sidebar-width: 220px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html.dyslexia-font {
+      font-family: 'OpenDyslexic', 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--color-gray-bg);
+      color: var(--color-text-dark);
+      font-family: inherit;
+      font-weight: 400;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input[type="checkbox"] {
+      min-height: 44px;
+    }
+
+    body.high-contrast {
+      filter: contrast(1.35);
+    }
+
+    body.keyboard-nav :focus-visible {
+      outline: 3px solid var(--color-yellow);
+      outline-offset: 2px;
+    }
+
+    body.low-bandwidth .mentor-card,
+    body.low-bandwidth .privacy-banner,
+    body.low-bandwidth .diagnosis-card,
+    body.low-bandwidth .plan-step,
+    body.low-bandwidth .modal-panel,
+    body.low-bandwidth .representative-banner {
+      box-shadow: none !important;
+    }
+
+    body.low-bandwidth .representative-banner {
+      background-image: none !important;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 30;
+      width: var(--sidebar-width);
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--color-navy);
+      color: var(--color-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 12px 18px;
+    }
+
+    .logo-block {
+      padding: 0 8px;
+    }
+
+    .logo-title {
+      margin: 0;
+      color: var(--color-white);
+      font-size: 1.6rem;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .logo-title span {
+      color: var(--color-yellow);
+    }
+
+    .logo-subtitle {
+      margin: 4px 0 0;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.75rem;
+      line-height: 1.25;
+      font-weight: 400;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--color-white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-item.active,
+    .nav-item[aria-current="page"] {
+      background: var(--color-yellow);
+      color: var(--color-text-dark);
+      font-weight: 700;
+    }
+
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .security-banner {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--color-security);
+      color: var(--color-white);
+    }
+
+    .security-banner svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .security-title {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .security-copy {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.7rem;
+      line-height: 1.4;
+    }
+
+    .logout-button {
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .main-shell {
+      min-height: 100vh;
+      margin-left: var(--sidebar-width);
+      background: var(--color-gray-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 72px;
+      padding: 0 32px;
+      border-bottom: 1px solid #E5E7EB;
+      background: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .header-title {
+      margin: 0;
+      color: var(--color-text-dark);
+      font-size: 1.4rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .header-subtitle {
+      margin: 3px 0 0;
+      color: #4B5563;
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .header-action {
+      min-width: 44px;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid #9CA3AF;
+      border-radius: 8px;
+      background: var(--color-white);
+      color: var(--color-text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .header-action svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-action:hover {
+      background: #F9FAFB;
+    }
+
+    .header-action.low-active {
+      background: #F0FAF5;
+    }
+
+    .header-action.focus-active {
+      border-color: var(--color-text-dark);
+      background: var(--color-text-dark);
+      color: var(--color-white);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .app-section {
+      display: none;
+    }
+
+    .app-section.active-section {
+      display: block;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .matches-subtitle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .matches-subtitle-bar p {
+      margin: 0;
+      color: #374151;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .matches-subtitle-bar .right-copy {
+      text-align: right;
+      color: #374151;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .focus-banner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: var(--color-text-dark);
+      color: var(--color-white);
+    }
+
+    .focus-banner strong {
+      display: block;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .focus-banner span {
+      display: block;
+      margin-top: 2px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+
+    .representative-banner {
+      padding: 16px 20px;
+      border: 1.5px solid #8B5CF6;
+      border-radius: 12px;
+      background-color: #EDE8FA;
+      background-image: linear-gradient(90deg, #EDE8FA 0%, #E8F0FA 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .representative-copy {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .representative-copy svg {
+      width: 24px;
+      height: 24px;
+      color: #8B5CF6;
+      flex: 0 0 24px;
+    }
+
+    .representative-title {
+      margin: 0;
+      color: #5B21B6;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .representative-subtitle {
+      margin: 3px 0 0;
+      color: #6D28D9;
+      font-size: 0.82rem;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .representative-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5B21B6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .mentor-card {
+      min-width: 0;
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mentor-card.is-hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .compat-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 10px;
+      border: 1px solid #C3E6D8;
+      border-radius: 20px;
+      background: var(--color-green-bg);
+      color: var(--color-green);
+      font-size: 0.72rem;
+      line-height: 1;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .compat-badge.purple {
+      border-color: #C4B5FD;
+      background: var(--color-purple-bg);
+      color: #7C3AED;
+    }
+
+    .score {
+      color: var(--color-text-dark);
+      font-size: 1.4rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .score.purple {
+      color: #7C3AED;
+    }
+
+    .card-identity {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .avatar.green {
+      background: var(--color-green-bg);
+      color: var(--color-green);
+    }
+
+    .avatar.blue {
+      background: var(--color-blue-bg);
+      color: #3B82F6;
+    }
+
+    .avatar.purple {
+      background: var(--color-purple-bg);
+      color: #8B5CF6;
+    }
+
+    .professional-label {
+      margin: 0;
+      color: #4B5563;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .card-title {
+      margin: 2px 0 0;
+      color: var(--color-text-dark);
+      font-size: 1.25rem;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .card-description {
+      margin: 8px 0 0;
+      color: #374151;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .pcd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      min-height: 24px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--color-purple-bg);
+      color: #6D28D9;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .match-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .match-heading {
+      margin: 0 0 2px;
+      color: #374151;
+      font-size: 0.68rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .reason-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #374151;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .reason-list svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      color: var(--color-green);
+      flex: 0 0 16px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-button {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-button.outline {
+      border: 1.5px solid var(--color-green);
+      background: var(--color-white);
+      color: #006B49;
+    }
+
+    .card-button.outline:hover {
+      background: #F0FAF5;
+    }
+
+    .card-button.solid {
+      border: 0;
+      background: var(--color-green);
+      color: var(--color-white);
+    }
+
+    .card-button.solid:hover {
+      background: var(--color-green-dark);
+    }
+
+    .privacy-banner {
+      padding: 20px 28px;
+      border-radius: 12px;
+      background: var(--color-white);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .privacy-banner svg {
+      width: 24px;
+      height: 24px;
+      color: var(--color-green);
+      flex: 0 0 24px;
+    }
+
+    .privacy-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .privacy-text strong {
+      display: block;
+      color: var(--color-text-dark);
+      font-size: 0.9rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .privacy-text span {
+      display: block;
+      margin-top: 2px;
+      color: #4B5563;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .privacy-link {
+      color: #006B49;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .diagnosis-card {
+      border-radius: 16px;
+      background: var(--color-white);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      padding: 28px;
+    }
+
+    .screen-heading {
+      margin: 0 0 20px;
+      color: var(--color-text-dark);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .diagnosis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .diagnosis-column {
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .diagnosis-column h3 {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .diagnosis-column ul {
+      margin: 0;
+      padding: 16px 18px 18px 34px;
+      color: #374151;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .diagnosis-column.green h3 {
+      background: var(--color-green-bg);
+      color: #065F46;
+    }
+
+    .diagnosis-column.amber h3 {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .diagnosis-column.blue h3 {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .plan-step {
+      min-height: 86px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--color-white);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--color-green);
+      color: var(--color-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .plan-step h3 {
+      margin: 0;
+      color: var(--color-text-dark);
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .plan-step p {
+      margin: 5px 0 0;
+      color: #4B5563;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .plan-step input {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--color-green);
+      justify-self: center;
+      cursor: pointer;
+    }
+
+    .plan-step.done h3 {
+      color: #6B7280;
+      text-decoration: line-through;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-overlay.centered {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.right-side {
+      top: 72px;
+      z-index: 40;
+      align-items: flex-start;
+      justify-content: flex-end;
+      background: rgba(10,31,68,0.12);
+    }
+
+    .modal-panel {
+      background: var(--color-white);
+      color: var(--color-text-dark);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    }
+
+    .accessibility-panel {
+      width: 340px;
+      height: calc(100vh - 72px);
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title-row h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .close-button {
+      width: 32px;
+      min-height: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: #F3F4F6;
+      color: var(--color-text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .close-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .accessibility-group {
+      margin-top: 22px;
+    }
+
+    .group-label {
+      margin: 0 0 12px;
+      color: #4B5563;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .setting-row {
+      min-height: 56px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F3F4F6;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .setting-row svg.setting-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--color-navy);
+    }
+
+    .setting-row svg.green-icon {
+      color: var(--color-green);
+    }
+
+    .setting-label {
+      display: block;
+      color: var(--color-text-dark);
+      font-size: 0.9rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .setting-subtitle {
+      display: block;
+      margin-top: 2px;
+      color: #4B5563;
+      font-size: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #D1D5DB;
+      border-radius: 26px;
+      cursor: pointer;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: var(--color-white);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--color-green);
+    }
+
+    .toggle-switch.purple input:checked + .toggle-slider {
+      background: #8B5CF6;
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(22px);
+    }
+
+    .toggle-switch input:disabled + .toggle-slider {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .text-size-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .text-size-control button {
+      width: 28px;
+      min-height: 28px;
+      height: 28px;
+      border: 1px solid #9CA3AF;
+      border-radius: 6px;
+      background: var(--color-white);
+      color: var(--color-text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-size-value {
+      min-width: 44px;
+      color: var(--color-text-dark);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .reset-button {
+      width: 100%;
+      height: 44px;
+      margin-top: 16px;
+      border: 1.5px solid #9CA3AF;
+      border-radius: 8px;
+      background: var(--color-white);
+      color: var(--color-text-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .script-panel {
+      width: min(580px, calc(100vw - 32px));
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .script-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #F3F4F6;
+      background: var(--color-white);
+    }
+
+    .script-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .script-header p {
+      margin: 4px 0 0;
+      color: #4B5563;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .script-body {
+      min-height: 0;
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 0;
+    }
+
+    .script-steps {
+      border-right: 1px solid #F3F4F6;
+    }
+
+    .script-step {
+      padding: 16px;
+      border-bottom: 1px solid #F3F4F6;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+    }
+
+    .step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .step-icon.yellow {
+      background: #FEF9C3;
+      color: #D97706;
+    }
+
+    .step-icon.blue {
+      background: #DBEAFE;
+      color: #2563EB;
+    }
+
+    .step-icon.orange {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .step-icon.red {
+      background: #FCE7F3;
+      color: #DB2777;
+    }
+
+    .script-step h3 {
+      margin: 0;
+      color: var(--color-text-dark);
+      font-size: 0.88rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .script-step p {
+      margin: 4px 0 0;
+      color: #374151;
+      font-size: 0.8rem;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .script-tips {
+      padding: 16px;
+      background: #FAFAFA;
+    }
+
+    .tip-box {
+      padding: 12px;
+      border: 1px solid #C3E6D8;
+      border-radius: 8px;
+      background: #F0FAF5;
+    }
+
+    .tip-box + .tip-box {
+      margin-top: 14px;
+    }
+
+    .tip-title {
+      margin: 0;
+      color: #065F46;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .tips-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tips-list li {
+      display: flex;
+      gap: 6px;
+      color: #374151;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .tips-list svg {
+      width: 14px;
+      height: 14px;
+      margin-top: 1px;
+      color: var(--color-green);
+      flex: 0 0 14px;
+    }
+
+    .remember-text {
+      margin: 8px 0 0;
+      color: #374151;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .remember-fist {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .script-footer {
+      padding: 16px;
+      border-top: 1px solid #F3F4F6;
+      display: flex;
+      gap: 8px;
+      background: var(--color-white);
+    }
+
+    .script-button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .script-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .script-button.outline {
+      border: 1.5px solid #9CA3AF;
+      background: var(--color-white);
+      color: var(--color-text-dark);
+    }
+
+    .script-button.solid {
+      flex: 1.5;
+      border: 0;
+      background: var(--color-green);
+      color: var(--color-white);
+    }
+
+    .script-button.solid:hover {
+      background: var(--color-green-dark);
+    }
+
+    #print-area {
+      display: none;
+    }
+
+    body.focus-mode .sidebar {
+      display: none;
+    }
+
+    body.focus-mode .main-shell {
+      margin-left: 0;
+    }
+
+    body.focus-mode .matches-subtitle-bar,
+    body.focus-mode .representative-banner,
+    body.focus-mode .privacy-banner {
+      display: none;
+    }
+
+    body.focus-mode .focus-banner {
+      display: flex;
+    }
+
+    body.focus-mode .cards-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.focus-mode .mentor-card:not(.primary-match) {
+      display: none !important;
+    }
+
+    body.focus-mode .primary-match {
+      width: 100%;
+      max-width: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-item,
+      .header-action,
+      .card-button,
+      .logout-button,
+      .toggle-slider,
+      .toggle-slider::before,
+      .cards-grid,
+      .mentor-card,
+      .script-button,
+      .reset-button {
+        transition: all 0.2s ease;
+      }
+
+      .cards-grid {
+        transition-duration: 0.3s;
+      }
+    }
+
+    @media (max-width: 1160px) {
+      .cards-grid,
+      .diagnosis-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-actions {
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 196px;
+      }
+
+      .main-shell {
+        margin-left: 196px;
+      }
+
+      .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 24px;
+      }
+
+      .main-content {
+        padding: 24px;
+      }
+
+      .matches-subtitle-bar,
+      .representative-banner,
+      .privacy-banner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .matches-subtitle-bar .right-copy {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+
+      body > *:not(#print-area) {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        padding: 24px;
+        color: #111827;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .print-title {
+        margin: 0 0 18px;
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .print-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 18px;
+      }
+
+      .print-card {
+        border: 1px solid #D1D5DB;
+        border-radius: 10px;
+        padding: 14px;
+      }
+
+      .print-card h2,
+      .print-card h3 {
+        margin: 0 0 8px;
+      }
+
+      .print-card p,
+      .print-card li {
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+    }
+  </style>
+</head>
+<body class="high-contrast low-bandwidth keyboard-nav">
+  <aside class="sidebar" aria-label="Barra lateral">
+    <div>
+      <div class="logo-block">
+        <p class="logo-title">Se Ligue<span>!</span></p>
+        <p class="logo-subtitle">Conexão Carreira</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <a class="nav-item" href="#section-diagnostico" role="menuitem" data-section="section-diagnostico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/><path d="M20 15V7"/></svg>
+          <span>Meu Diagnóstico</span>
+        </a>
+        <a class="nav-item" href="#section-plano" role="menuitem" data-section="section-plano">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Plano de Desenvolvimento</span>
+        </a>
+        <a class="nav-item active" href="#section-matches" role="menuitem" aria-current="page" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 17l-2 2a3 3 0 0 1-4.24-4.24l3-3"/><path d="M13 7l2-2a3 3 0 0 1 4.24 4.24l-3 3"/><path d="M8 12l2.5 2.5"/><path d="M13.5 9.5L16 12"/><path d="M8 8l8 8"/></svg>
+          <span>Meus Matches</span>
+        </a>
+        <a class="nav-item" href="#conversas" role="menuitem" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+          <span>Conversas</span>
+        </a>
+        <a class="nav-item" href="#agendar" role="menuitem" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          <span>Agendar</span>
+        </a>
+        <a class="nav-item" href="#roteiros" role="menuitem" data-modal="script-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg>
+          <span>Roteiros</span>
+        </a>
+        <a class="nav-item" href="#perfil" role="menuitem" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Meu Perfil</span>
+        </a>
+        <a class="nav-item" href="#recursos" role="menuitem" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+          <span>Recursos</span>
+        </a>
+        <a class="nav-item" href="#ajuda" role="menuitem" data-section="section-matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4"/><path d="M12 18h.01"/></svg>
+          <span>Ajuda</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="security-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <p class="m-0"><span class="security-title">Seus dados estão seguros</span><span class="security-copy">Antes do aceite, ninguém vê seu nome ou localização.</span></p>
+      </div>
+      <button class="logout-button" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Sair da conta
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="app-header">
+      <div>
+        <h1 class="header-title">Salve! 👋</h1>
+        <p class="header-subtitle">Estes são seus melhores matches de hoje</p>
+      </div>
+      <div class="header-actions">
+        <button class="header-action" type="button" id="focus-button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Modo Foco</span>
+        </button>
+        <button class="header-action" type="button" id="accessibility-button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8h14"/><path d="M12 6v8"/><path d="M8 22l4-8 4 8"/><path d="M7 13h10"/></svg>
+          <span>Acessibilidade</span>
+        </button>
+        <button class="header-action low-active" type="button" id="low-bandwidth-button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#008B5E" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-10 16"/><path d="M4 21c4-4 8-7 14-9"/></svg>
+          <span id="low-bandwidth-label">Baixo Consumo: Ativado</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="section-matches" class="app-section active-section" aria-labelledby="matches-heading">
+        <div class="section-stack">
+          <h2 id="matches-heading" class="sr-only">Meus Matches</h2>
+          <div class="matches-subtitle-bar">
+            <p>Seus matches com base no que você quer aprender e alcançar.</p>
+            <p class="right-copy">100% gratuito para estudantes e mentores.<br>Porque talento não tem CEP. 💚</p>
+          </div>
+
+          <div class="focus-banner" role="status" aria-live="polite">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <strong>Modo Foco Ativado</strong>
+              <span>Apenas o essencial. Menos distrações, mais foco.</span>
+            </div>
+          </div>
+
+          <div class="representative-banner">
+            <div class="representative-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8h14"/><path d="M12 6v8"/><path d="M8 22l4-8 4 8"/><path d="M7 13h10"/></svg>
+              <div>
+                <p class="representative-title">Mentoria Representativa</p>
+                <p class="representative-subtitle">"Conexões que inspiram: Encontre mentores PCD que já trilharam o seu caminho."</p>
+              </div>
+            </div>
+            <label class="representative-control" for="pcd-priority-toggle">
+              Priorizar mentores PCD
+              <span class="toggle-switch purple">
+                <input id="pcd-priority-toggle" type="checkbox" role="switch" aria-checked="false">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="cards-grid" id="cards-grid">
+            <article class="mentor-card is-hidden" id="pcd-card" role="article">
+              <div class="card-top">
+                <span class="compat-badge purple">Mentoria PCD</span>
+                <span class="score purple">94%</span>
+              </div>
+              <div class="card-identity">
+                <div class="avatar purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8h14"/><path d="M12 6v8"/><path d="M8 22l4-8 4 8"/><path d="M7 13h10"/></svg>
+                </div>
+                <div>
+                  <p class="professional-label">Profissional de</p>
+                  <h3 class="card-title">Desenvolvimento Web &amp; Acessibilidade</h3>
+                  <p class="card-description">Profissional PCD com 8 anos de mercado. Especialista em acessibilidade digital.</p>
+                </div>
+              </div>
+              <span class="pcd-pill">♿ Mentor PCD</span>
+              <div class="match-reasons">
+                <p class="match-heading">POR QUE É UM MATCH?</p>
+                <ul class="reason-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Interesse em acessibilidade</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quer aprender front-end inclusivo</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Objetivo: crescer na área</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Disponibilidade: 2h por semana</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button class="card-button outline" type="button">Ver detalhes</button>
+                <button class="card-button solid" type="button">Quero esse match</button>
+              </div>
+            </article>
+
+            <article class="mentor-card primary-match" role="article">
+              <div class="card-top">
+                <span class="compat-badge">Alta compatibilidade</span>
+                <span class="score">92%</span>
+              </div>
+              <div class="card-identity">
+                <div class="avatar green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M14 5l-4 14"/></svg>
+                </div>
+                <div>
+                  <p class="professional-label">Profissional de</p>
+                  <h3 class="card-title">Desenvolvimento de Software</h3>
+                  <p class="card-description">Atua com desenvolvimento web e aplicações.</p>
+                </div>
+              </div>
+              <div class="match-reasons">
+                <p class="match-heading">POR QUE É UM MATCH?</p>
+                <ul class="reason-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Interesse em Python</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quer aprender Back-end</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Objetivo: conseguir estágio</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Disponibilidade: 2h por semana</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button class="card-button outline" type="button">Ver detalhes</button>
+                <button class="card-button solid" type="button">Quero esse match</button>
+              </div>
+            </article>
+
+            <article class="mentor-card" role="article">
+              <div class="card-top">
+                <span class="compat-badge">Alta compatibilidade</span>
+                <span class="score">89%</span>
+              </div>
+              <div class="card-identity">
+                <div class="avatar blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/><path d="M5 11v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+                </div>
+                <div>
+                  <p class="professional-label">Profissional de</p>
+                  <h3 class="card-title">Dados e IA</h3>
+                  <p class="card-description">Trabalha com análise de dados e machine learning.</p>
+                </div>
+              </div>
+              <div class="match-reasons">
+                <p class="match-heading">POR QUE É UM MATCH?</p>
+                <ul class="reason-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Interesse em Dados</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quer aprender IA</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Objetivo: migrar de área</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Disponibilidade: 1h por semana</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button class="card-button outline" type="button">Ver detalhes</button>
+                <button class="card-button solid" type="button">Quero esse match</button>
+              </div>
+            </article>
+
+            <article class="mentor-card" role="article">
+              <div class="card-top">
+                <span class="compat-badge">Alta compatibilidade</span>
+                <span class="score">86%</span>
+              </div>
+              <div class="card-identity">
+                <div class="avatar purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M18 18H8a5 5 0 1 1 .9-9.92A7 7 0 0 1 22 11a4 4 0 0 1-4 7z"/></svg>
+                </div>
+                <div>
+                  <p class="professional-label">Profissional de</p>
+                  <h3 class="card-title">Infraestrutura e Nuvem</h3>
+                  <p class="card-description">Atua com cloud e DevOps em projetos reais.</p>
+                </div>
+              </div>
+              <div class="match-reasons">
+                <p class="match-heading">POR QUE É UM MATCH?</p>
+                <ul class="reason-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Interesse em DevOps</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quer aprender Cloud</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Objetivo: crescer na área</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Disponibilidade: 2h por semana</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <button class="card-button outline" type="button">Ver detalhes</button>
+                <button class="card-button solid" type="button">Quero esse match</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="privacy-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div class="privacy-text">
+              <strong>Você decide com quem conversar.</strong>
+              <span>Os nomes e mais informações só aparecem depois que os dois aceitarem o match.</span>
+            </div>
+            <a class="privacy-link" href="#saiba-mais">Saiba mais →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-diagnostico" class="app-section" aria-labelledby="diagnostico-heading">
+        <div class="diagnosis-card">
+          <h2 id="diagnostico-heading" class="screen-heading">📊 Seu Perfil de Empregabilidade</h2>
+          <div class="diagnosis-grid">
+            <div class="diagnosis-column green">
+              <h3>✅ Pontos Fortes</h3>
+              <ul>
+                <li>Lógica de Programação</li>
+                <li>HTML/CSS</li>
+                <li>Trabalho em equipe</li>
+                <li>Resolução de problemas</li>
+              </ul>
+            </div>
+            <div class="diagnosis-column amber">
+              <h3>⚠️ Desenvolver</h3>
+              <ul>
+                <li>Git</li>
+                <li>Banco de Dados</li>
+                <li>Inglês Técnico</li>
+                <li>Soft Skills de mercado</li>
+              </ul>
+            </div>
+            <div class="diagnosis-column blue">
+              <h3>🎯 Trilha Sugerida</h3>
+              <ul>
+                <li>Criar projeto prático para portfólio</li>
+                <li>Curso Git gratuito</li>
+                <li>Buscar estágio</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-plano" class="app-section" aria-labelledby="plano-heading">
+        <h2 id="plano-heading" class="screen-heading">Plano de Desenvolvimento</h2>
+        <div class="plan-list">
+          <article class="plan-step">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Criar portfólio no GitHub</h3>
+              <p>Suba 2 projetos: um de lógica e um de front-end.</p>
+            </div>
+            <input type="checkbox" aria-label="Marcar Criar portfólio no GitHub como concluído">
+          </article>
+          <article class="plan-step">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Fazer curso SQL gratuito</h3>
+              <p>Khan Academy ou Curso em Vídeo oferecem opções gratuitas.</p>
+            </div>
+            <input type="checkbox" aria-label="Marcar Fazer curso SQL gratuito como concluído">
+          </article>
+          <article class="plan-step">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Participar de evento de networking</h3>
+              <p>Meetups, hackathons, ou eventos do IFBA.</p>
+            </div>
+            <input type="checkbox" aria-label="Marcar Participar de evento de networking como concluído">
+          </article>
+          <article class="plan-step">
+            <span class="step-number">4</span>
+            <div>
+              <h3>Confirmar match com mentor de Back-end</h3>
+              <p>Já temos um match de 92% esperando por você!</p>
+            </div>
+            <input type="checkbox" aria-label="Marcar Confirmar match com mentor de Back-end como concluído">
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay right-side" id="accessibility-modal" role="dialog" aria-modal="true" aria-labelledby="accessibility-title" aria-hidden="true">
+    <aside class="modal-panel accessibility-panel" tabindex="-1">
+      <div class="modal-title-row">
+        <h2 id="accessibility-title">Acessibilidade</h2>
+        <button class="close-button" type="button" data-close-modal="accessibility-modal" aria-label="Fechar acessibilidade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="accessibility-group">
+        <p class="group-label">Ajustes visuais</p>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 19a7 7 0 0 0 0-14"/></svg>
+          <span><span class="setting-label">Alto contraste</span><span class="setting-subtitle">Deixa tudo mais nítido</span></span>
+          <label class="toggle-switch">
+            <input id="high-contrast-toggle" type="checkbox" role="switch" checked aria-checked="true">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20L10 4h4l6 16"/><path d="M7 14h10"/></svg>
+          <span><span class="setting-label">Fonte para dislexia</span><span class="setting-subtitle">Texto mais fácil de ler</span></span>
+          <label class="toggle-switch">
+            <input id="dyslexia-toggle" type="checkbox" role="switch" checked aria-checked="true">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19l5-14h2l5 14"/><path d="M7 13h6"/><path d="M18 8v8"/><path d="M15 11l3-3 3 3"/></svg>
+          <span><span class="setting-label">Aumentar texto</span><span class="setting-subtitle">Aumente o tamanho da fonte</span></span>
+          <div class="text-size-control">
+            <button type="button" id="decrease-text" aria-label="Diminuir texto">−</button>
+            <span class="text-size-value" id="text-size-value">100%</span>
+            <button type="button" id="increase-text" aria-label="Aumentar texto">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="accessibility-group">
+        <p class="group-label">Experiência</p>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span><span class="setting-label">Modo foco</span><span class="setting-subtitle">Destaca o que importa</span></span>
+          <label class="toggle-switch">
+            <input id="focus-toggle" type="checkbox" role="switch" aria-checked="false">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <svg class="setting-icon green-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-10 16"/><path d="M4 21c4-4 8-7 14-9"/></svg>
+          <span><span class="setting-label">Baixo consumo de dados</span><span class="setting-subtitle">Carrega menos imagens</span></span>
+          <label class="toggle-switch">
+            <input id="low-bandwidth-toggle" type="checkbox" role="switch" checked aria-checked="true">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="accessibility-group">
+        <p class="group-label">Outras opções</p>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01"/><path d="M11 10h.01"/><path d="M15 10h.01"/><path d="M17 14h.01"/><path d="M13 14h.01"/><path d="M7 14h3"/></svg>
+          <span><span class="setting-label">Navegação por teclado</span><span class="setting-subtitle">Facilita o uso sem o mouse</span></span>
+          <label class="toggle-switch">
+            <input id="keyboard-toggle" type="checkbox" role="switch" checked aria-checked="true">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <svg class="setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11V5a2 2 0 0 1 4 0v6"/><path d="M11 10V4a2 2 0 0 1 4 0v8"/><path d="M15 11V6a2 2 0 0 1 4 0v7"/><path d="M7 10a2 2 0 0 0-4 0v3c0 5 4 9 9 9h1a6 6 0 0 0 6-6v-3"/></svg>
+          <span><span class="setting-label">Libras (em breve)</span><span class="setting-subtitle">Vídeos em Libras</span></span>
+          <label class="toggle-switch">
+            <input id="libras-toggle" type="checkbox" role="switch" disabled aria-checked="false" aria-disabled="true">
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="reset-button" type="button" id="reset-accessibility">Restaurar padrões</button>
+    </aside>
+  </div>
+
+  <div class="modal-overlay centered" id="script-modal" role="dialog" aria-modal="true" aria-labelledby="script-title" aria-hidden="true">
+    <section class="modal-panel script-panel" tabindex="-1">
+      <div class="script-header">
+        <div class="modal-title-row">
+          <div>
+            <h2 id="script-title">Roteiro de Conversa (Quebra-gelo)</h2>
+            <p>Use este roteiro como apoio para começar sua conversa com mais confiança.</p>
+          </div>
+          <button class="close-button" type="button" data-close-modal="script-modal" aria-label="Fechar roteiro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="script-body">
+        <div class="script-steps">
+          <article class="script-step">
+            <span class="step-icon yellow">💬</span>
+            <div>
+              <h3>1. Comece com respeito</h3>
+              <p>"Olá! Obrigado(a) por aceitar conversar comigo.<br>Meu nome é [seu nome] e sou estudante técnico em [seu curso]."</p>
+            </div>
+          </article>
+          <article class="script-step">
+            <span class="step-icon blue">👤</span>
+            <div>
+              <h3>2. Fale um pouco sobre você</h3>
+              <p>"Quero aprender mais sobre sua trajetória e como<br>você chegou até onde está hoje."</p>
+            </div>
+          </article>
+          <article class="script-step">
+            <span class="step-icon orange">?</span>
+            <div>
+              <h3>3. Faça sua pergunta principal</h3>
+              <p>"Você poderia me contar sobre os desafios da área<br>e o que você recomenda para quem está começando?"</p>
+            </div>
+          </article>
+          <article class="script-step">
+            <span class="step-icon red">♥</span>
+            <div>
+              <h3>4. Finalize com gratidão</h3>
+              <p>"Muito obrigado(a) pelas dicas e pelo tempo! Aprendi<br>muito e vou colocar em prática. Posso te atualizar<br>sobre meus progressos depois?"</p>
+            </div>
+          </article>
+        </div>
+        <aside class="script-tips">
+          <div class="tip-box">
+            <p class="tip-title">Dicas rápidas</p>
+            <ul class="tips-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Seja você mesmo(a)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Escute com atenção</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Anote as dicas importantes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Agradeça sempre!</li>
+            </ul>
+          </div>
+          <div class="tip-box">
+            <p class="tip-title">Lembre-se:</p>
+            <p class="remember-text">Todo mundo começou de algum lugar. Você também pode chegar lá!</p>
+            <span class="remember-fist">✊</span>
+          </div>
+        </aside>
+      </div>
+      <footer class="script-footer">
+        <button class="script-button outline" type="button" id="print-script">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          Imprimir roteiro
+        </button>
+        <button class="script-button outline" type="button" id="download-pdf" title="Imprima como PDF no seu navegador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          Baixar PDF
+        </button>
+        <button class="script-button solid" type="button" id="use-script">Entendi, vou usar!</button>
+      </footer>
+    </section>
+  </div>
+
+  <section id="print-area" aria-hidden="true">
+    <h1 class="print-title">Se Ligue! Conexão Carreira — Roteiro de Conversa</h1>
+    <div class="print-grid">
+      <div class="print-card">
+        <h2>Roteiro de Conversa (Quebra-gelo)</h2>
+        <p><strong>1. Comece com respeito</strong><br>"Olá! Obrigado(a) por aceitar conversar comigo. Meu nome é [seu nome] e sou estudante técnico em [seu curso]."</p>
+        <p><strong>2. Fale um pouco sobre você</strong><br>"Quero aprender mais sobre sua trajetória e como você chegou até onde está hoje."</p>
+        <p><strong>3. Faça sua pergunta principal</strong><br>"Você poderia me contar sobre os desafios da área e o que você recomenda para quem está começando?"</p>
+        <p><strong>4. Finalize com gratidão</strong><br>"Muito obrigado(a) pelas dicas e pelo tempo! Aprendi muito e vou colocar em prática. Posso te atualizar sobre meus progressos depois?"</p>
+      </div>
+      <div class="print-card">
+        <h3>Dicas rápidas</h3>
+        <ul>
+          <li>Seja você mesmo(a)</li>
+          <li>Escute com atenção</li>
+          <li>Anote as dicas importantes</li>
+          <li>Agradeça sempre!</li>
+        </ul>
+        <h3>Lembre-se:</h3>
+        <p>Todo mundo começou de algum lugar. Você também pode chegar lá!</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const App = (() => {
+      const state = {
+        activeModal: null,
+        previousFocus: null,
+        fontPercent: 100,
+        defaults: {
+          highContrast: true,
+          dyslexia: true,
+          focusMode: false,
+          lowBandwidth: true,
+          keyboardNav: true,
+          pcdPriority: false
+        }
+      };
+
+      const selectors = {
+        navItems: '.nav-item[data-section]',
+        appSections: '.app-section',
+        modal: '.modal-overlay',
+        focusable: 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      function setSwitch(input, checked) {
+        if (!input) return;
+        input.checked = checked;
+        input.setAttribute('aria-checked', String(checked));
+      }
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        state.previousFocus = document.activeElement;
+        state.activeModal = modal;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        const panel = $('.modal-panel', modal);
+        const focusTarget = $(selectors.focusable, modal) || panel || modal;
+        setTimeout(() => focusTarget.focus(), 0);
+        document.addEventListener('keydown', trapFocus);
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        state.activeModal = null;
+        document.removeEventListener('keydown', trapFocus);
+        if (state.previousFocus && typeof state.previousFocus.focus === 'function') {
+          state.previousFocus.focus();
+        }
+      }
+
+      function closeOnOverlayClick(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+          closeModal(event.target.id);
+        }
+      }
+
+      function trapFocus(event) {
+        if (!state.activeModal) return;
+        if (event.key === 'Escape') {
+          closeModal(state.activeModal.id);
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = $$(selectors.focusable, state.activeModal)
+          .filter(el => el.offsetParent !== null || el === document.activeElement);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      function navigateTo(sectionId, activeNavItem = null) {
+        $$(selectors.appSections).forEach(section => {
+          section.classList.toggle('active-section', section.id === sectionId);
+        });
+
+        const activeItem = activeNavItem || $(`.nav-item[data-section="${sectionId}"]`);
+        setActiveNav(activeItem);
+
+        const titles = {
+          'section-matches': 'Se Ligue! Conexão Carreira',
+          'section-diagnostico': 'Meu Diagnóstico | Se Ligue!',
+          'section-plano': 'Plano de Desenvolvimento | Se Ligue!'
+        };
+        document.title = titles[sectionId] || 'Se Ligue! Conexão Carreira';
+      }
+
+      function setActiveNav(item) {
+        $$('.nav-item').forEach(nav => {
+          nav.classList.remove('active');
+          nav.removeAttribute('aria-current');
+        });
+        if (item) {
+          item.classList.add('active');
+          item.setAttribute('aria-current', 'page');
+        }
+      }
+
+      function applyHighContrast(enabled) {
+        document.body.classList.toggle('high-contrast', enabled);
+        setSwitch($('#high-contrast-toggle'), enabled);
+      }
+
+      function applyDyslexiaFont(enabled) {
+        document.documentElement.classList.toggle('dyslexia-font', enabled);
+        setSwitch($('#dyslexia-toggle'), enabled);
+      }
+
+      function adjustFontSize(direction) {
+        const delta = direction === 'increase' ? 10 : -10;
+        state.fontPercent = Math.min(150, Math.max(80, state.fontPercent + delta));
+        document.documentElement.style.fontSize = `${state.fontPercent}%`;
+        $('#text-size-value').textContent = `${state.fontPercent}%`;
+      }
+
+      function applyFocusMode(enabled) {
+        document.body.classList.toggle('focus-mode', enabled);
+        $('#focus-button').classList.toggle('focus-active', enabled);
+        $('#focus-button').setAttribute('aria-pressed', String(enabled));
+        setSwitch($('#focus-toggle'), enabled);
+      }
+
+      function toggleFocusMode() {
+        applyFocusMode(!document.body.classList.contains('focus-mode'));
+      }
+
+      function applyLowBandwidth(enabled) {
+        document.body.classList.toggle('low-bandwidth', enabled);
+        $('#low-bandwidth-button').classList.toggle('low-active', enabled);
+        $('#low-bandwidth-button').setAttribute('aria-pressed', String(enabled));
+        $('#low-bandwidth-label').textContent = `Baixo Consumo: ${enabled ? 'Ativado' : 'Desativado'}`;
+        setSwitch($('#low-bandwidth-toggle'), enabled);
+      }
+
+      function applyKeyboardNav(enabled) {
+        document.body.classList.toggle('keyboard-nav', enabled);
+        setSwitch($('#keyboard-toggle'), enabled);
+      }
+
+      function togglePwDPriority(enabled) {
+        const card = $('#pcd-card');
+        if (!card) return;
+        card.classList.toggle('is-hidden', !enabled);
+        setSwitch($('#pcd-priority-toggle'), enabled);
+      }
+
+      function resetAccessibility() {
+        state.fontPercent = 100;
+        document.documentElement.style.fontSize = '100%';
+        $('#text-size-value').textContent = '100%';
+        applyHighContrast(state.defaults.highContrast);
+        applyDyslexiaFont(state.defaults.dyslexia);
+        applyFocusMode(state.defaults.focusMode);
+        applyLowBandwidth(state.defaults.lowBandwidth);
+        applyKeyboardNav(state.defaults.keyboardNav);
+      }
+
+      function bindEvents() {
+        document.addEventListener('click', event => {
+          const navItem = event.target.closest('.nav-item[data-section]');
+          if (navItem) {
+            event.preventDefault();
+            navigateTo(navItem.dataset.section, navItem);
+            return;
+          }
+
+          const modalTrigger = event.target.closest('[data-modal]');
+          if (modalTrigger) {
+            event.preventDefault();
+            if (modalTrigger.classList.contains('nav-item')) {
+              setActiveNav(modalTrigger);
+            }
+            openModal(modalTrigger.dataset.modal);
+            return;
+          }
+
+          const closeButton = event.target.closest('[data-close-modal]');
+          if (closeButton) {
+            closeModal(closeButton.dataset.closeModal);
+          }
+        });
+
+        $$(selectors.modal).forEach(modal => {
+          modal.addEventListener('click', closeOnOverlayClick);
+        });
+
+        $('#accessibility-button').addEventListener('click', () => openModal('accessibility-modal'));
+        $('#focus-button').addEventListener('click', toggleFocusMode);
+        $('#low-bandwidth-button').addEventListener('click', () => {
+          applyLowBandwidth(!document.body.classList.contains('low-bandwidth'));
+        });
+
+        $('#high-contrast-toggle').addEventListener('change', event => applyHighContrast(event.target.checked));
+        $('#dyslexia-toggle').addEventListener('change', event => applyDyslexiaFont(event.target.checked));
+        $('#focus-toggle').addEventListener('change', event => applyFocusMode(event.target.checked));
+        $('#low-bandwidth-toggle').addEventListener('change', event => applyLowBandwidth(event.target.checked));
+        $('#keyboard-toggle').addEventListener('change', event => applyKeyboardNav(event.target.checked));
+        $('#pcd-priority-toggle').addEventListener('change', event => togglePwDPriority(event.target.checked));
+        $('#increase-text').addEventListener('click', () => adjustFontSize('increase'));
+        $('#decrease-text').addEventListener('click', () => adjustFontSize('decrease'));
+        $('#reset-accessibility').addEventListener('click', resetAccessibility);
+
+        $$('.plan-step input[type="checkbox"]').forEach(input => {
+          input.addEventListener('change', event => {
+            event.target.closest('.plan-step').classList.toggle('done', event.target.checked);
+          });
+        });
+
+        $('#print-script').addEventListener('click', () => window.print());
+        $('#download-pdf').addEventListener('click', () => window.print());
+        $('#use-script').addEventListener('click', () => closeModal('script-modal'));
+      }
+
+      function init() {
+        bindEvents();
+        resetAccessibility();
+        togglePwDPriority(state.defaults.pcdPriority);
+        navigateTo('section-matches');
+      }
+
+      return {
+        openModal,
+        closeModal,
+        closeOnOverlayClick,
+        navigateTo,
+        setActiveNav,
+        toggleHighContrast: () => applyHighContrast(!document.body.classList.contains('high-contrast')),
+        toggleDyslexiaFont: () => applyDyslexiaFont(!document.documentElement.classList.contains('dyslexia-font')),
+        adjustFontSize,
+        toggleFocusMode,
+        toggleLowBandwidth: () => applyLowBandwidth(!document.body.classList.contains('low-bandwidth')),
+        resetAccessibility,
+        togglePwDPriority,
+        init
+      };
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
